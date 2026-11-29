@@ -109,22 +109,22 @@
 
     <!-- Finger Controls -->
     <div class="controls" id="controls">
-        <button class="finger-btn" onclick="playTurn(1, '☝️', 'Index')"><span class="emoji">☝️</span><span class="num">1</span><span class="sub">I</span></button>
-        <button class="finger-btn" onclick="playTurn(1, '🖕', 'Middle')"><span class="emoji">🖕</span><span class="num">1</span><span class="sub">M</span></button>
-        <button class="finger-btn" onclick="playTurn(1, '💍', 'Ring')"><span class="emoji">💍</span><span class="num">1</span><span class="sub">R</span></button>
-        <button class="finger-btn" onclick="playTurn(2, '✌️', 'I + M')"><span class="emoji">✌️</span><span class="num">2</span><span class="sub">I+M</span></button>
-        <button class="finger-btn" onclick="playTurn(2, '🔫', 'T + I')"><span class="emoji">🔫</span><span class="num">2</span><span class="sub">T+I</span></button>
-        <button class="finger-btn" onclick="playTurn(3, '🤟', 'I+M+R')"><span class="emoji">🤟</span><span class="num">3</span><span class="sub">I+M+R</span></button>
-        <button class="finger-btn" onclick="playTurn(3, '👌', 'M+R+L')"><span class="emoji">👌</span><span class="num">3</span><span class="sub">M+R+L</span></button>
-        <button class="finger-btn" onclick="playTurn(4, '🤙', 'Little')"><span class="emoji">🤙</span><span class="num">4</span><span class="sub">L</span></button>
-        <button class="finger-btn" onclick="playTurn(6, '👍', 'Thumb')"><span class="emoji">👍</span><span class="num">6</span><span class="sub">T</span></button>
-        <button class="finger-btn special-btn" onclick="playTurn(10, '🤘', 'Power 10')"><span class="emoji">🤘</span><span class="num">10</span><span class="sub">10 💎</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(1, '☝️', 'Index')"><span class="emoji">☝️</span><span class="num">1</span><span class="sub">I</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(1, '🖕', 'Middle')"><span class="emoji">🖕</span><span class="num">1</span><span class="sub">M</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(1, '💍', 'Ring')"><span class="emoji">💍</span><span class="num">1</span><span class="sub">R</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(2, '✌️', 'I + M')"><span class="emoji">✌️</span><span class="num">2</span><span class="sub">I+M</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(2, '🔫', 'T + I')"><span class="emoji">🔫</span><span class="num">2</span><span class="sub">T+I</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(3, '🤟', 'I+M+R')"><span class="emoji">🤟</span><span class="num">3</span><span class="sub">I+M+R</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(3, '👌', 'M+R+L')"><span class="emoji">👌</span><span class="num">3</span><span class="sub">M+R+L</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(4, '🤙', 'Little')"><span class="emoji">🤙</span><span class="num">4</span><span class="sub">L</span></button>
+        <button type="button" class="finger-btn" onclick="playTurn(6, '👍', 'Thumb')"><span class="emoji">👍</span><span class="num">6</span><span class="sub">T</span></button>
+        <button type="button" class="finger-btn special-btn" onclick="playTurn(10, '🤘', 'Power 10')"><span class="emoji">🤘</span><span class="num">10</span><span class="sub">10 💎</span></button>
     </div>
 
     <!-- Footer -->
     <div class="footer-msg">
         <div id="footerTip">একই সংখ্যা হলে আউট! ২ ওভারে সর্বোচ্চ রান করো।</div>
-        <button class="restart-btn" id="restartBtn" onclick="resetGame()">আবার খেলো</button>
+        <button type="button" class="restart-btn" id="restartBtn" onclick="resetGame()">আবার খেলো</button>
         <div class="creator-info">
             <div><span class="name">Creator by kayes</span></div>
             <div><span id="playsPrefix">ম্যাচ:</span> <span id="matchCount">1</span></div>
@@ -267,4 +267,24 @@
         document.getElementById('ballsTrack').innerHTML = '';
         document.getElementById('restartBtn').style.display = 'none';
         document.getElementById('inningStatus').innerText = lang === 'bn' ? 'প্রথম ইনিংস • ১ উইকেট' : '1st Innings • 1 Wicket';
-        setComm(lang === 'bn' ?
+        setComm(lang === 'bn' ? 'নতুন ম্যাচ শুরু! ব্যাটিং করো।' : 'New match started! Start batting.');
+        updateUI();
+    }
+
+    function toggleLang() {
+        lang = lang === 'bn' ? 'en' : 'bn';
+        document.getElementById('langBtn').innerText = lang === 'bn' ? 'EN' : 'বাং';
+        document.getElementById('playerLabel').innerText = lang === 'bn' ? 'তুমি' : 'You';
+        document.getElementById('botLabel').innerText = 'AK';
+        document.getElementById('vsText').innerText = lang === 'bn' ? 'বনাম' : 'VS';
+        document.querySelectorAll('.overText').forEach(el => el.innerText = lang === 'bn' ? 'ওভার' : 'Overs');
+        document.getElementById('footerTip').innerText = lang === 'bn' ? 'একই সংখ্যা হলে আউট! ২ ওভারে সর্বোচ্চ রান করো।' : 'Same number = OUT! Score max in 2 overs.';
+        document.getElementById('restartBtn').innerText = lang === 'bn' ? 'আবার খেলো' : 'Play Again';
+        document.getElementById('playsPrefix').innerText = lang === 'bn' ? 'ম্যাচ:' : 'Matches:';
+    }
+
+    updateMatchCounterUI();
+</script>
+
+</body>
+                    </html>

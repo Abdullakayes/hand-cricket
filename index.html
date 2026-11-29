@@ -84,4 +84,187 @@
                 <h4 id="botLabel">AK</h4>
                 <div class="score"><span id="bRuns">0</span>/<span id="bWickets">0</span></div>
                 <div class="overs"><span id="bOvers">0.0</span> / 2 <span class="overText">ওভার</span></div>
+            </div>
+        </div>
+
+        <div class="balls-track" id="ballsTrack"></div>
+        <div class="inning-status" id="inningStatus">প্রথম ইনিংস • ১ উইকেট</div>
+
+        <!-- Arena -->
+        <div class="arena">
+            <div class="hand-card">
+                <div class="hand-emoji" id="pHandEmoji">✊</div>
+                <div class="hand-val" id="pHandVal">-</div>
+                <div class="hand-label" id="pHandName">তোমার চাল</div>
+            </div>
+            <div class="hand-card">
+                <div class="hand-emoji" id="bHandEmoji">✊</div>
+                <div class="hand-val" id="bHandVal">-</div>
+                <div class="hand-label" id="bHandName">AK-এর চাল</div>
+            </div>
+        </div>
+
+        <div class="commentary" id="commentary">খেলা শুরু করতে নিচের যেকোনো আঙুলে চাপ দাও!</div>
     </div>
+
+    <!-- Finger Controls -->
+    <div class="controls" id="controls">
+        <button class="finger-btn" onclick="playTurn(1, '☝️', 'Index')"><span class="emoji">☝️</span><span class="num">1</span><span class="sub">I</span></button>
+        <button class="finger-btn" onclick="playTurn(1, '🖕', 'Middle')"><span class="emoji">🖕</span><span class="num">1</span><span class="sub">M</span></button>
+        <button class="finger-btn" onclick="playTurn(1, '💍', 'Ring')"><span class="emoji">💍</span><span class="num">1</span><span class="sub">R</span></button>
+        <button class="finger-btn" onclick="playTurn(2, '✌️', 'I + M')"><span class="emoji">✌️</span><span class="num">2</span><span class="sub">I+M</span></button>
+        <button class="finger-btn" onclick="playTurn(2, '🔫', 'T + I')"><span class="emoji">🔫</span><span class="num">2</span><span class="sub">T+I</span></button>
+        <button class="finger-btn" onclick="playTurn(3, '🤟', 'I+M+R')"><span class="emoji">🤟</span><span class="num">3</span><span class="sub">I+M+R</span></button>
+        <button class="finger-btn" onclick="playTurn(3, '👌', 'M+R+L')"><span class="emoji">👌</span><span class="num">3</span><span class="sub">M+R+L</span></button>
+        <button class="finger-btn" onclick="playTurn(4, '🤙', 'Little')"><span class="emoji">🤙</span><span class="num">4</span><span class="sub">L</span></button>
+        <button class="finger-btn" onclick="playTurn(6, '👍', 'Thumb')"><span class="emoji">👍</span><span class="num">6</span><span class="sub">T</span></button>
+        <button class="finger-btn special-btn" onclick="playTurn(10, '🤘', 'Power 10')"><span class="emoji">🤘</span><span class="num">10</span><span class="sub">10 💎</span></button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-msg">
+        <div id="footerTip">একই সংখ্যা হলে আউট! ২ ওভারে সর্বোচ্চ রান করো।</div>
+        <button class="restart-btn" id="restartBtn" onclick="resetGame()">আবার খেলো</button>
+        <div class="creator-info">
+            <div><span class="name">Creator by kayes</span></div>
+            <div><span id="playsPrefix">ম্যাচ:</span> <span id="matchCount">1</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let lang = 'bn';
+    let diamonds = 35;
+    let inning = 1;
+    let pRuns = 0, pWickets = 0, pBalls = 0;
+    let bRuns = 0, bWickets = 0, bBalls = 0;
+    let gameOver = false;
+    let matchCount = parseInt(localStorage.getItem('hc_match_count') || '1', 10);
+    const maxBalls = 12;
+
+    const botMoves = [
+        { val: 1, emoji: '☝️', name: 'Index' },
+        { val: 2, emoji: '✌️', name: 'I + M' },
+        { val: 3, emoji: '🤟', name: 'I + M + R' },
+        { val: 4, emoji: '🤙', name: 'Little' },
+        { val: 6, emoji: '👍', name: 'Thumb' }
+    ];
+
+    function updateMatchCounterUI() {
+        document.getElementById('matchCount').innerText = matchCount;
+    }
+
+    function formatOvers(balls) {
+        return Math.floor(balls / 6) + "." + (balls % 6);
+    }
+
+    function addBallBadge(text, type) {
+        const track = document.getElementById('ballsTrack');
+        if (track.children.length >= 6) track.innerHTML = '';
+        const div = document.createElement('div');
+        div.className = 'ball ' + type;
+        div.innerText = text;
+        track.appendChild(div);
+    }
+
+    function playTurn(pVal, pEmoji, pName) {
+        if (gameOver) return;
+
+        if (pVal === 10) {
+            if (diamonds < 10) {
+                document.getElementById('commentary').innerText = lang === 'bn' ? 'পর্যাপ্ত ডায়মন্ড নেই!' : 'Not enough diamonds!';
+                return;
+            }
+            diamonds -= 10;
+            document.getElementById('diamonds').innerText = diamonds;
+        }
+
+        const bot = botMoves[Math.floor(Math.random() * botMoves.length)];
+        
+        document.getElementById('pHandEmoji').innerText = pEmoji;
+        document.getElementById('pHandVal').innerText = pVal;
+        document.getElementById('pHandName').innerText = pName;
+
+        document.getElementById('bHandEmoji').innerText = bot.emoji;
+        document.getElementById('bHandVal').innerText = bot.val;
+        document.getElementById('bHandName').innerText = bot.name;
+
+        if (inning === 1) {
+            pBalls++;
+            if (pVal === bot.val) {
+                pWickets++;
+                addBallBadge('W', 'out');
+                setComm(lang === 'bn' ? 'আউট! AK তোমার চাল ধরে ফেলেছে!' : 'OUT! AK guessed your move!');
+                endFirstInning();
+            } else {
+                pRuns += pVal;
+                addBallBadge(pVal, pVal >= 6 ? (pVal === 10 ? 'run-10' : 'run-6') : (pVal === 4 ? 'run-4' : ''));
+                if (pVal === 10) setComm(lang === 'bn' ? 'অবিশ্বাস্য ১০ রান! সুপার শট!' : 'Unbelievable 10 runs! Super shot!');
+                else if (pVal === 6) setComm(lang === 'bn' ? 'বিশাল ছক্কা! তোমার ব্যাট থেকে বল সোজা আকাশে!' : 'Huge SIX! Straight into the sky!');
+                else if (pVal === 4) setComm(lang === 'bn' ? 'দারুণ চার! বাউন্ডারির বাইরে!' : 'Great FOUR! Crossed the boundary!');
+                else setComm(lang === 'bn' ? `${pVal} রান যোগ হলো!` : `${pVal} runs added!`);
+
+                if (pBalls >= maxBalls) endFirstInning();
+            }
+        } else {
+            bBalls++;
+            if (pVal === bot.val) {
+                bWickets++;
+                addBallBadge('W', 'out');
+                endGame();
+            } else {
+                bRuns += bot.val;
+                addBallBadge(bot.val, bot.val >= 4 ? 'run-4' : '');
+                setComm(lang === 'bn' ? `AK ${bot.val} রান নিল!` : `AK scored ${bot.val} runs!`);
+                if (bRuns > pRuns || bBalls >= maxBalls) endGame();
+            }
+        }
+        updateUI();
+    }
+
+    function endFirstInning() {
+        inning = 2;
+        document.getElementById('ballsTrack').innerHTML = '';
+        document.getElementById('inningStatus').innerText = lang === 'bn' ? `দ্বিতীয় ইনিংস • জিততে দরকার ${pRuns + 1} রান` : `2nd Innings • Need ${pRuns + 1} to win`;
+        setTimeout(() => {
+            setComm(lang === 'bn' ? `এখন তোমার বোলিং! AK-কে ${pRuns + 1} রানের আগে আউট করো।` : `Your bowling now! Stop AK before ${pRuns + 1}.`);
+        }, 1200);
+    }
+
+    function endGame() {
+        gameOver = true;
+        document.getElementById('restartBtn').style.display = 'inline-block';
+        if (pRuns > bRuns) {
+            diamonds += 15;
+            document.getElementById('diamonds').innerText = diamonds;
+            setComm(lang === 'bn' ? '🎉 অভিনন্দন! তুমি ম্যাচ জিতেছ (+১৫ 💎)' : '🎉 Congrats! You won the match (+15 💎)');
+        } else if (bRuns > pRuns) {
+            setComm(lang === 'bn' ? '😢 AK জিতে গেছে! আবার চেষ্টা করো।' : '😢 AK won! Try again.');
+        } else {
+            setComm(lang === 'bn' ? '🤝 ম্যাচ ড্র হয়েছে!' : '🤝 Match Tied!');
+        }
+    }
+
+    function setComm(msg) {
+        document.getElementById('commentary').innerText = msg;
+    }
+
+    function updateUI() {
+        document.getElementById('pRuns').innerText = pRuns;
+        document.getElementById('pWickets').innerText = pWickets;
+        document.getElementById('pOvers').innerText = formatOvers(pBalls);
+
+        document.getElementById('bRuns').innerText = bRuns;
+        document.getElementById('bWickets').innerText = bWickets;
+        document.getElementById('bOvers').innerText = formatOvers(bBalls);
+    }
+
+    function resetGame() {
+        inning = 1; pRuns = 0; pWickets = 0; pBalls = 0; bRuns = 0; bWickets = 0; bBalls = 0; gameOver = false;
+        matchCount += 1;
+        localStorage.setItem('hc_match_count', matchCount);
+        updateMatchCounterUI();
+        document.getElementById('ballsTrack').innerHTML = '';
+        document.getElementById('restartBtn').style.display = 'none';
+        document.getElementById('inningStatus').innerText = lang === 'bn' ? 'প্রথম ইনিংস • ১ উইকেট' : '1st Innings • 1 Wicket';
+        setComm(lang === 'bn' ?

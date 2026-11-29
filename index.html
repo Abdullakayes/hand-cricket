@@ -79,7 +79,7 @@
             </div>
             <div class="vs-badge" id="vsText">বনাম</div>
             <div class="team-box">
-                <h4 id="botLabel">নবম শ্রেণির জুবায়ের</h4>
+                <h4 id="botLabel">AK</h4>
                 <div class="score"><span id="bRuns">0</span>/<span id="bWickets">0</span></div>
                 <div class="overs"><span id="bOvers">0.0</span> / 2 <span class="overText">ওভার</span></div>
             </div>
@@ -98,7 +98,7 @@
             <div class="hand-card">
                 <div class="hand-emoji" id="bHandEmoji">✊</div>
                 <div class="hand-val" id="bHandVal">-</div>
-                <div class="hand-label" id="bHandName">জুবায়েরের চাল</div>
+                <div class="hand-label" id="bHandName">AK-এর চাল</div>
             </div>
         </div>
 
@@ -183,7 +183,7 @@
             if (pVal === bot.val) {
                 pWickets++;
                 addBallBadge('W', 'out');
-                setComm(lang === 'bn' ? 'আউট! জুবায়ের তোমার চাল ধরে ফেলেছে!' : 'OUT! Zubayer guessed your move!');
+                setComm(lang === 'bn' ? 'আউট! AK তোমার চাল ধরে ফেলেছে!' : 'OUT! AK guessed your move!');
                 endFirstInning();
             } else {
                 pRuns += pVal;
@@ -204,7 +204,7 @@
             } else {
                 bRuns += bot.val;
                 addBallBadge(bot.val, bot.val >= 4 ? 'run-4' : '');
-                setComm(lang === 'bn' ? `জুবায়ের ${bot.val} রান নিল!` : `Zubayer scored ${bot.val} runs!`);
+                setComm(lang === 'bn' ? `AK ${bot.val} রান নিল!` : `AK scored ${bot.val} runs!`);
                 if (bRuns > pRuns || bBalls >= maxBalls) endGame();
             }
         }
@@ -216,7 +216,7 @@
         document.getElementById('ballsTrack').innerHTML = '';
         document.getElementById('inningStatus').innerText = lang === 'bn' ? `দ্বিতীয় ইনিংস • জিততে দরকার ${pRuns + 1} রান` : `2nd Innings • Need ${pRuns + 1} to win`;
         setTimeout(() => {
-            setComm(lang === 'bn' ? `এখন তোমার বোলিং! জুবায়েরকে ${pRuns + 1} রানের আগে আউট করো।` : `Your bowling now! Stop Zubayer before ${pRuns + 1}.`);
+            setComm(lang === 'bn' ? `এখন তোমার বোলিং! AK-কে ${pRuns + 1} রানের আগে আউট করো।` : `Your bowling now! Stop AK before ${pRuns + 1}.`);
         }, 1200);
     }
 
@@ -228,7 +228,7 @@
             document.getElementById('diamonds').innerText = diamonds;
             setComm(lang === 'bn' ? '🎉 অভিনন্দন! তুমি ম্যাচ জিতেছ (+১৫ 💎)' : '🎉 Congrats! You won the match (+15 💎)');
         } else if (bRuns > pRuns) {
-            setComm(lang === 'bn' ? '😢 জুবায়ের জিতে গেছে! আবার চেষ্টা করো।' : '😢 Zubayer won! Try again.');
+            setComm(lang === 'bn' ? '😢 AK জিতে গেছে! আবার চেষ্টা করো।' : '😢 AK won! Try again.');
         } else {
             setComm(lang === 'bn' ? '🤝 ম্যাচ ড্র হয়েছে!' : '🤝 Match Tied!');
         }
@@ -261,7 +261,7 @@
         lang = lang === 'bn' ? 'en' : 'bn';
         document.getElementById('langBtn').innerText = lang === 'bn' ? 'EN' : 'বাং';
         document.getElementById('playerLabel').innerText = lang === 'bn' ? 'তুমি' : 'You';
-        document.getElementById('botLabel').innerText = lang === 'bn' ? 'নবম শ্রেণির জুবায়ের' : 'Class 9 Zubayer';
+        document.getElementById('botLabel').innerText = 'AK';
         document.getElementById('vsText').innerText = lang === 'bn' ? 'বনাম' : 'VS';
         document.querySelectorAll('.overText').forEach(el => el.innerText = lang === 'bn' ? 'ওভার' : 'Overs');
         document.getElementById('footerTip').innerText = lang === 'bn' ? 'একই সংখ্যা হলে আউট! ২ ওভারে সর্বোচ্চ রান করো।' : 'Same number = OUT! Score max in 2 overs.';
@@ -270,4 +270,4 @@
 </script>
 
 </body>
-</html>
+    </html>
